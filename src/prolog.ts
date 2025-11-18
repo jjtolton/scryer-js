@@ -154,7 +154,13 @@ export class Query implements Iterable<Answer, boolean, void> {
 			// otherwise the Machine holds on to it
 			this.#iter.drop();
 			this.#dispatchReady();
-			return this.#coda();
+			// Yield false as an answer before completing
+			return {
+				value: {
+					bindings: false as any, // Signal failure to consumer
+				},
+				done: false,
+			};
 		}
 
 		// query threw
